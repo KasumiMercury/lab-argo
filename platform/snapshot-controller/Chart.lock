@@ -1,6 +1,6 @@
 dependencies:
 - name: snapshot-controller
   repository: oci://ghcr.io/piraeusdatastore/helm-charts
-  version: 5.4.0
-digest: sha256:a0a7eadee70463de85a59ec370480b15405ed4543edea1e3a672e51b44187e24
-generated: "2026-10-14T18:36:22.48577315Z"
+  version: 5.4.1
+digest: sha256:5b8bc944bb097621b1e6ec891e565cd824b876c750642b6f2631064e36b83d4c
+generated: "2026-12-12T02:47:17.804372101Z"
