@@ -5,5 +5,5 @@ type: application
 version: 0.1.0
 dependencies:
   - name: victoria-metrics-k8s-stack
-    version: 0.98.1
+    version: 0.100.2
     repository: oci://ghcr.io/victoriametrics/helm-charts
