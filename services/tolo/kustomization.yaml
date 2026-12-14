@@ -10,6 +10,8 @@ resources:
   - https://github.com/pj-hoakari/tolo-manifest//base?ref=498d08921d634f2923ab1b64788d11cab5b1f0f9
   - edge-bridge.httproute.yaml
   - edge-bridge-public.ciliumnetworkpolicy.yaml
+  - service-gateway.httproute.yaml
+  - service-gateway-public.ciliumnetworkpolicy.yaml
 components:
   - https://github.com/pj-hoakari/tolo-manifest//components/idp?ref=498d08921d634f2923ab1b64788d11cab5b1f0f9
   - cluster
