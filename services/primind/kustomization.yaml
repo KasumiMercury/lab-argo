@@ -38,6 +38,20 @@ resources:
   - nats.service.yaml
   - asynqmon.deployment.yaml
   - asynqmon.service.yaml
+patches:
+  - target:
+      kind: StatefulSet
+    patch: |-
+      - op: add
+        path: /spec/template/spec/affinity
+        value:
+          nodeAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                preference:
+                  matchExpressions:
+                    - key: node-role.kubernetes.io/control-plane
+                      operator: DoesNotExist
 configMapGenerator:
   - name: central-backend-migrations
     files:

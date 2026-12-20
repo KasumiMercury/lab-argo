@@ -58,6 +58,14 @@ loki:
 
   singleBinary:
     replicas: 1
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+                - key: node-role.kubernetes.io/control-plane
+                  operator: DoesNotExist
     persistence:
       enabled: true
       storageClass: ceph-rbd

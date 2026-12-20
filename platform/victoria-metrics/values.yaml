@@ -40,6 +40,14 @@ victoria-metrics-k8s-stack:
       extraArgs:
         opentelemetry.usePrometheusNaming: "true"
         search.maxQueueDuration: 30s
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
       resources:
         requests:
           cpu: 50m
