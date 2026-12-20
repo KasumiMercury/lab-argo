@@ -58,14 +58,24 @@ loki:
 
   singleBinary:
     replicas: 1
+    podLabels:
+      lab.mercuryksm.net/spread-group: ceph-rbd
     affinity:
       nodeAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            preference:
-              matchExpressions:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
                 - key: node-role.kubernetes.io/control-plane
                   operator: DoesNotExist
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  lab.mercuryksm.net/spread-group: ceph-rbd
+              namespaceSelector: {}
+              topologyKey: kubernetes.io/hostname
     persistence:
       enabled: true
       storageClass: ceph-rbd
