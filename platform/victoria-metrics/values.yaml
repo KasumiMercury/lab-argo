@@ -30,12 +30,24 @@ victoria-metrics-k8s-stack:
         enabled: false
       KubeCPUOvercommit:
         enabled: false
+    groups:
+      k8s.rules.container_cpu_limits:
+        enabled: false
 
   vmsingle:
     spec:
       retentionPeriod: 15d
       extraArgs:
         opentelemetry.usePrometheusNaming: "true"
+        search.maxQueueDuration: 30s
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
       resources:
         requests:
           cpu: 50m
