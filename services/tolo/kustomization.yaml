@@ -7,12 +7,12 @@ labels:
       app.kubernetes.io/managed-by: argocd
     includeSelectors: false
 resources:
-  - https://github.com/pj-hoakari/tolo-manifest//base?ref=5e10ac327fca31bdcf3f03c79b1a2c3e26f8935a
+  - https://github.com/pj-hoakari/tolo-manifest//base?ref=234f69a363a8f02989daedc4f9053556e6fbffc5
   - edge-bridge.httproute.yaml
   - edge-bridge-public.ciliumnetworkpolicy.yaml
   - service-gateway.httproute.yaml
   - service-gateway-public.ciliumnetworkpolicy.yaml
 components:
-  - https://github.com/pj-hoakari/tolo-manifest//components/idp?ref=5e10ac327fca31bdcf3f03c79b1a2c3e26f8935a
+  - https://github.com/pj-hoakari/tolo-manifest//components/idp?ref=234f69a363a8f02989daedc4f9053556e6fbffc5
   - cluster
   - idp
