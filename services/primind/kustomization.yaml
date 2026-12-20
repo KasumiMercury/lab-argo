@@ -43,15 +43,26 @@ patches:
       kind: StatefulSet
     patch: |-
       - op: add
+        path: /spec/template/metadata/labels/lab.mercuryksm.net~1spread-group
+        value: ceph-rbd
+      - op: add
         path: /spec/template/spec/affinity
         value:
           nodeAffinity:
-            preferredDuringSchedulingIgnoredDuringExecution:
-              - weight: 100
-                preference:
-                  matchExpressions:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+                - matchExpressions:
                     - key: node-role.kubernetes.io/control-plane
                       operator: DoesNotExist
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                podAffinityTerm:
+                  labelSelector:
+                    matchLabels:
+                      lab.mercuryksm.net/spread-group: ceph-rbd
+                  namespaceSelector: {}
+                  topologyKey: kubernetes.io/hostname
 configMapGenerator:
   - name: central-backend-migrations
     files:
