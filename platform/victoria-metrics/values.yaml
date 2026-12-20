@@ -36,6 +36,7 @@ victoria-metrics-k8s-stack:
       retentionPeriod: 15d
       extraArgs:
         opentelemetry.usePrometheusNaming: "true"
+        search.maxQueueDuration: 30s
       resources:
         requests:
           cpu: 50m
