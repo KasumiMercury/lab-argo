@@ -30,6 +30,9 @@ victoria-metrics-k8s-stack:
         enabled: false
       KubeCPUOvercommit:
         enabled: false
+    groups:
+      k8s.rules.container_cpu_limits:
+        enabled: false
 
   vmsingle:
     spec:
