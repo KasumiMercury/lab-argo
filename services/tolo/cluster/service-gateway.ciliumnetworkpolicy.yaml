@@ -23,6 +23,8 @@ spec:
         - matchLabels:
             app.kubernetes.io/name: realtime
         - matchLabels:
+            app.kubernetes.io/name: notification
+        - matchLabels:
             app.kubernetes.io/name: seed
       toPorts:
         - ports:
