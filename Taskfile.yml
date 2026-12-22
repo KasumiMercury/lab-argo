@@ -11,7 +11,7 @@ vars:
     sh: find platform services -mindepth 2 -maxdepth 2 -name Chart.yaml -exec dirname {} \; | sort
   # kubeconfig written by the lab-proxmox playbook (override with KUBECONFIG=...)
   KUBECONFIG: '{{.KUBECONFIG | default "../lab-proxmox/ansible/artifacts/k8s.kubeconfig"}}'
-  TOLO_SECRET_KEYS: signing-key.pem introspection-client-secret tenant-management-db-password graph-authoring-db-password observation-db-password operation-db-password guest-db-password realtime-db-password jwk-private-key.pem seed-users.json idp-db-password web-auth-db-password web-auth-secret console-ui-client-secret edge-page-client-secret observation-connection-client-secret
+  TOLO_SECRET_KEYS: signing-key.pem introspection-client-secret tenant-management-db-password graph-authoring-db-password observation-db-password operation-db-password guest-db-password realtime-db-password notification-db-password jwk-private-key.pem seed-users.json idp-db-password web-auth-db-password web-auth-secret console-ui-client-secret edge-page-client-secret observation-connection-client-secret
 
 env:
   KUBECONFIG: '{{.KUBECONFIG}}'
