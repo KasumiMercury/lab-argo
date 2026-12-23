@@ -426,6 +426,24 @@ tasks:
           | kubeseal --format yaml --scope cluster-wide > {{.OUTPUT}}
       - echo "sealed tolo-firebase (cluster-wide) -> {{.OUTPUT}}"
 
+  seal:tolo-fcm:
+    desc: Seal the TOLO Secret tolo-fcm from the key file of the notification service account (FCM_SERVICE_ACCOUNT_FILE; prompted when unset), usable in any namespace
+    interactive: true
+    vars:
+      OUTPUT: services/tolo/cluster/tolo-fcm.sealedsecret.yaml
+    cmds:
+      - |
+        [ -n "${FCM_SERVICE_ACCOUNT_FILE:-}" ] || { printf 'FCM_SERVICE_ACCOUNT_FILE: '; read -r FCM_SERVICE_ACCOUNT_FILE; }
+        test -f "$FCM_SERVICE_ACCOUNT_FILE" || { echo "not found: $FCM_SERVICE_ACCOUNT_FILE" >&2; exit 1; }
+        FCM_SERVICE_ACCOUNT="$(cat "$FCM_SERVICE_ACCOUNT_FILE")"
+        export FCM_SERVICE_ACCOUNT
+        yq -n '.apiVersion = "v1" | .kind = "Secret"
+          | .metadata.name = "tolo-fcm"
+          | .metadata.annotations."sealedsecrets.bitnami.com/cluster-wide" = "true"
+          | .stringData."service-account.json" = strenv(FCM_SERVICE_ACCOUNT)' \
+          | kubeseal --format yaml --scope cluster-wide > {{.OUTPUT}}
+      - echo "sealed tolo-fcm (cluster-wide) -> {{.OUTPUT}}"
+
   seal:primind:
     desc: Seal the primind Secrets from the .env of its Docker Compose (PRIMIND_ENV_FILE, every key into the Secret primind) and the FCM service account key (PRIMIND_GCP_CREDENTIALS_FILE, into primind-gcp-credentials); prompted when unset
     interactive: true

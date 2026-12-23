@@ -8,5 +8,18 @@ spec:
       containers:
         - name: notification
           env:
-            - name: PUSH_LOG_ONLY
-              value: "true"
+            - name: FCM_PROJECT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: tolo-firebase
+                  key: project-id
+            - name: GOOGLE_APPLICATION_CREDENTIALS
+              value: /etc/tolo/fcm/service-account.json
+          volumeMounts:
+            - name: fcm
+              mountPath: /etc/tolo/fcm
+              readOnly: true
+      volumes:
+        - name: fcm
+          secret:
+            secretName: tolo-fcm

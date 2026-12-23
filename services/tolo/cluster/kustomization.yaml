@@ -3,6 +3,7 @@ kind: Component
 resources:
   - tolo.sealedsecret.yaml
   - tolo-firebase.sealedsecret.yaml
+  - tolo-fcm.sealedsecret.yaml
   - tolo-models.persistentvolume.yaml
   - tolo-models.persistentvolumeclaim.yaml
   - web.httproute.yaml
