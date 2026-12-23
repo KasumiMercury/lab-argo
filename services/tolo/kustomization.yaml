@@ -16,6 +16,3 @@ components:
   - https://github.com/pj-hoakari/tolo-manifest//components/idp?ref=e7fc19dd7c7f3380cb40c15b5e508cddd40db957
   - cluster
   - idp
-images:
-  - name: ghcr.io/pj-hoakari/tolo-web
-    newTag: sha-d056442
