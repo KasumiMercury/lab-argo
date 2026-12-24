@@ -371,7 +371,7 @@ tasks:
       - echo "sealed vaultwarden/vaultwarden-admin -> {{.OUTPUT}}, checksum -> {{.STATEFULSET}}"
 
   seal:tolo:
-    desc: Seal the TOLO Secret tolo with every value the cluster generates (signing keys, client secrets, database passwords and the seed user owner, whose id and tenant come from the tolo-manifest ref in services/tolo/kustomization.yaml), usable in any namespace. KEYS=<key>,... seals only those keys into the existing file and keeps the others. The environment variable OWNER_PASSWORD sets the password of owner (8 characters to 72 bytes), random when unset
+    desc: Seal the TOLO Secret tolo with every value the cluster generates (signing keys, client secrets, database passwords and the seed users owner and staff, whose ids and tenant come from the tolo-manifest ref in services/tolo/kustomization.yaml and from services/tolo/idp/kustomization.yaml), usable in any namespace. KEYS=<key>,... seals only those keys into the existing file and keeps the others. The environment variables OWNER_PASSWORD and STAFF_PASSWORD set the passwords of the seed users (8 characters to 72 bytes), random when unset
     vars:
       OUTPUT: '{{.OUTPUT | default "services/tolo/cluster/tolo.sealedsecret.yaml"}}'
     cmds:
@@ -395,9 +395,16 @@ tasks:
               TENANT="$(curl -fsSL "$RAW/base/kustomization.yaml" | yq '.configMapGenerator[] | select(.name == "tolo-fixture") | .literals[] | select(test("^tenant-id=")) | sub("^tenant-id="; "")')"
               ID="$(curl -fsSL "$RAW/components/idp/kustomization.yaml" | yq '.configMapGenerator[] | select(.name == "tolo-fixture") | .literals[] | select(test("^owner-sub=")) | sub("^owner-sub="; "")')"
               test -n "$TENANT" && test -n "$ID" || { echo "tenant-id or owner-sub not found at tolo-manifest $REF" >&2; exit 1; }
+              STAFF_ID="$(yq '.configMapGenerator[] | select(.name == "tolo-fixture") | .literals[] | select(test("^staff-sub=")) | sub("^staff-sub="; "")' services/tolo/idp/kustomization.yaml)"
+              test -n "$STAFF_ID" || { echo "staff-sub not found in services/tolo/idp/kustomization.yaml" >&2; exit 1; }
               PASSWORD="${OWNER_PASSWORD:-$(openssl rand -hex 16)}"
-              test "${#PASSWORD}" -ge 8 && test "$(printf '%s' "$PASSWORD" | wc -c)" -le 72 || { echo "OWNER_PASSWORD must be 8 characters to 72 bytes" >&2; exit 1; }
-              VALUE="$(ID="$ID" TENANT="$TENANT" PASSWORD="$PASSWORD" yq -n -o json '.users = [{"id": strenv(ID), "tenantId": strenv(TENANT), "username": "owner", "password": strenv(PASSWORD)}]')"
+              STAFF_PASSWORD="${STAFF_PASSWORD:-$(openssl rand -hex 16)}"
+              for value in "$PASSWORD" "$STAFF_PASSWORD"; do
+                test "${#value}" -ge 8 && test "$(printf '%s' "$value" | wc -c)" -le 72 || { echo "OWNER_PASSWORD and STAFF_PASSWORD must be 8 characters to 72 bytes" >&2; exit 1; }
+              done
+              VALUE="$(ID="$ID" STAFF_ID="$STAFF_ID" TENANT="$TENANT" PASSWORD="$PASSWORD" STAFF_PASSWORD="$STAFF_PASSWORD" yq -n -o json '.users = [
+                {"id": strenv(ID), "tenantId": strenv(TENANT), "username": "owner", "password": strenv(PASSWORD)},
+                {"id": strenv(STAFF_ID), "tenantId": strenv(TENANT), "username": "staff", "password": strenv(STAFF_PASSWORD)}]')"
               ;;
             *) VALUE="$(openssl rand -hex 32)" ;;
           esac
