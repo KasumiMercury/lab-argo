@@ -1,0 +1,20 @@
+- op: test
+  path: /spec/template/spec/initContainers/1/name
+  value: seed
+- op: test
+  path: /spec/template/spec/initContainers/1/args/6
+  value: --file=/seed/tenant-management.sql
+- op: add
+  path: /spec/template/spec/initContainers/1/args/7
+  value: --file=/seed/tenant-staff.sql
+- op: add
+  path: /spec/template/spec/initContainers/1/args/1
+  value: --set=staff_sub=$(TOLO_STAFF_SUB)
+- op: add
+  path: /spec/template/spec/initContainers/1/env/-
+  value:
+    name: TOLO_STAFF_SUB
+    valueFrom:
+      configMapKeyRef:
+        name: tolo-fixture
+        key: staff-sub
