@@ -81,6 +81,63 @@ argo-cd:
       limits:
         memory: 96Mi
   notifications:
+    argocdUrl: https://argocd.tail4a681d.ts.net
+    secret:
+      create: false
+      name: argocd-notifications-github
+    notifiers:
+      service.github: |
+        appID: $app-id
+        installationID: $installation-id
+        privateKey: $private-key
+    templates:
+      template.preview-ready: |
+        message: synced and healthy
+        github:
+          revisionPath: "{{.app.spec.source.targetRevision}}"
+          status:
+            state: success
+            label: argocd/tolo-preview
+            targetURL: "{{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}"
+      template.preview-sync-failed: |
+        message: "{{.app.status.operationState.message}}"
+        github:
+          revisionPath: "{{.app.spec.source.targetRevision}}"
+          status:
+            state: failure
+            label: argocd/tolo-preview
+            targetURL: "{{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}"
+      template.preview-invalid: |
+        message: "{{range .app.status.conditions}}{{if eq .type \"InvalidSpecError\"}}{{.type}}: {{.message}} {{end}}{{end}}"
+        github:
+          revisionPath: "{{.app.spec.source.targetRevision}}"
+          status:
+            state: failure
+            label: argocd/tolo-preview
+            targetURL: "{{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}"
+      template.preview-degraded: |
+        message: synced, but the Application is Degraded
+        github:
+          revisionPath: "{{.app.spec.source.targetRevision}}"
+          status:
+            state: failure
+            label: argocd/tolo-preview
+            targetURL: "{{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}"
+    triggers:
+      trigger.on-preview-ready: |
+        - when: app.status?.operationState?.phase == 'Succeeded' and app.status.operationState.syncResult?.revision == app.spec.source.targetRevision and app.status.health?.status == 'Healthy' and time.Now().Sub(time.Parse(app.status.operationState.finishedAt)).Seconds() >= 30
+          oncePer: app.spec.source.targetRevision
+          send: [preview-ready]
+      trigger.on-preview-failed: |
+        - when: app.status?.operationState?.phase in ['Error', 'Failed'] and app.status.operationState.operation?.sync?.revision == app.spec.source.targetRevision
+          oncePer: app.spec.source.targetRevision
+          send: [preview-sync-failed]
+        - when: any(app.status?.conditions ?? [], {.type == 'InvalidSpecError'})
+          oncePer: app.spec.source.targetRevision
+          send: [preview-invalid]
+        - when: app.status?.operationState?.phase == 'Succeeded' and app.status.operationState.syncResult?.revision == app.spec.source.targetRevision and app.status.health?.status == 'Degraded' and time.Now().Sub(time.Parse(app.status.operationState.finishedAt)).Seconds() >= 30
+          oncePer: app.spec.source.targetRevision
+          send: [preview-degraded]
     resources:
       requests:
         cpu: 10m

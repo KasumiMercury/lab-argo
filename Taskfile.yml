@@ -272,6 +272,27 @@ tasks:
           | kubeseal --format yaml > {{.OUTPUT}}
       - echo "sealed argocd/argocd-dex-github -> {{.OUTPUT}}"
 
+  seal:argocd-notifications:
+    desc: Seal the GitHub App Argo CD Notifications sets commit statuses on tolo-manifest with (GITHUB_APP_ID / GITHUB_APP_INSTALLATION_ID, prompted when unset; GITHUB_APP_PRIVATE_KEY_FILE is the downloaded .pem)
+    interactive: true
+    vars:
+      OUTPUT: platform/argocd/templates/argocd-notifications-github.sealedsecret.yaml
+    cmds:
+      - mkdir -p {{dir .OUTPUT}}
+      - |
+        [ -n "${GITHUB_APP_ID:-}" ] || { printf 'GitHub App ID: '; read -r GITHUB_APP_ID; }
+        [ -n "${GITHUB_APP_INSTALLATION_ID:-}" ] || { printf 'GitHub App installation ID: '; read -r GITHUB_APP_INSTALLATION_ID; }
+        [ -n "${GITHUB_APP_PRIVATE_KEY_FILE:-}" ] || { printf 'GitHub App private key file (.pem): '; read -r GITHUB_APP_PRIVATE_KEY_FILE; }
+        GITHUB_APP_PRIVATE_KEY="$(cat "$GITHUB_APP_PRIVATE_KEY_FILE")"
+        export GITHUB_APP_ID GITHUB_APP_INSTALLATION_ID GITHUB_APP_PRIVATE_KEY
+        yq -n '.apiVersion = "v1" | .kind = "Secret"
+          | .metadata.name = "argocd-notifications-github" | .metadata.namespace = "argocd"
+          | .metadata.labels."app.kubernetes.io/part-of" = "argocd"
+          | .stringData.app-id = strenv(GITHUB_APP_ID) | .stringData.installation-id = strenv(GITHUB_APP_INSTALLATION_ID)
+          | .stringData.private-key = strenv(GITHUB_APP_PRIVATE_KEY)' \
+          | kubeseal --format yaml > {{.OUTPUT}}
+      - echo "sealed argocd/argocd-notifications-github -> {{.OUTPUT}}"
+
   seal:external-dns:
     desc: Seal the Cloudflare API token for external-dns (CF_API_TOKEN, prompted when unset; Zone:Zone:Read + Zone:DNS:Edit on mercuryksm.net)
     interactive: true

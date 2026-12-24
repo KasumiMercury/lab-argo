@@ -49,6 +49,8 @@ spec:
         lab.mercuryksm.net/source: kustomize
       annotations:
         lab.mercuryksm.net/pull-request: https://github.com/pj-hoakari/tolo-manifest/pull/{{ .number }}
+        notifications.argoproj.io/subscribe.on-preview-ready.github: ""
+        notifications.argoproj.io/subscribe.on-preview-failed.github: ""
       finalizers:
         - resources-finalizer.argocd.argoproj.io
     spec:
