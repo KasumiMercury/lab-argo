@@ -14,3 +14,5 @@ configMapGenerator:
       - issuer=https://auth.tolo.mercuryksm.net
       - web-origin=https://tolo.mercuryksm.net
       - gateway-public-url=https://api.tolo.mercuryksm.net
+patches:
+  - path: tolo-idp.deployment.patch.yaml
