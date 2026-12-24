@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tolo-idp
+spec:
+  template:
+    spec:
+      containers:
+        - name: tolo-idp
+          env:
+            - name: TOLO_IDP_RESOURCE_ALLOWED_HOSTS
+              value: api.example.com,api.tolo.mercuryksm.net
