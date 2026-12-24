@@ -108,7 +108,7 @@ argo-cd:
             label: argocd/tolo-preview
             targetURL: "{{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}"
       template.preview-invalid: |
-        message: "{{range .app.status.conditions}}{{if eq .type \"InvalidSpecError\"}}{{.type}}: {{.message}} {{end}}{{end}}"
+        message: '{{range .app.status.conditions}}{{if has .type (list "InvalidSpecError" "ComparisonError")}}{{.type}}: {{.message | splitList "Error: " | last}} {{end}}{{end}}'
         github:
           revisionPath: "{{.app.spec.source.targetRevision}}"
           status:
@@ -132,7 +132,7 @@ argo-cd:
         - when: app.status?.operationState?.phase in ['Error', 'Failed'] and app.status.operationState.operation?.sync?.revision == app.spec.source.targetRevision
           oncePer: app.spec.source.targetRevision
           send: [preview-sync-failed]
-        - when: any(app.status?.conditions ?? [], {.type == 'InvalidSpecError'})
+        - when: app.status?.operationState?.syncResult?.revision != app.spec.source.targetRevision and any(app.status?.conditions ?? [], {.type in ['InvalidSpecError', 'ComparisonError'] and time.Now().Sub(time.Parse(.lastTransitionTime)).Seconds() >= 60})
           oncePer: app.spec.source.targetRevision
           send: [preview-invalid]
         - when: app.status?.operationState?.phase == 'Succeeded' and app.status.operationState.syncResult?.revision == app.spec.source.targetRevision and app.status.health?.status == 'Degraded' and time.Now().Sub(time.Parse(app.status.operationState.finishedAt)).Seconds() >= 30
