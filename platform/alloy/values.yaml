@@ -125,6 +125,11 @@ alloy:
             action              = "drop"
             drop_counter_reason = "grafana_routine"
           }
+          stage.match {
+            selector            = "{namespace=\"tracing\", container=\"tempo\"} |= \"no jobs found\""
+            action              = "drop"
+            drop_counter_reason = "tempo_idle_scheduler"
+          }
 
           forward_to = [loki.process.klog_level.receiver]
         }
