@@ -183,7 +183,8 @@ alloy:
 
         otelcol.receiver.otlp "default" {
           http {
-            endpoint = "0.0.0.0:4318"
+            endpoint     = "0.0.0.0:4318"
+            idle_timeout = "2m"
           }
 
           output {
