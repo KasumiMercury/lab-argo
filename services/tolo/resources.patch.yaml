@@ -1,0 +1,433 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edge-bridge
+spec:
+  template:
+    spec:
+      containers:
+        - name: edge-bridge
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flow-control
+spec:
+  template:
+    spec:
+      containers:
+        - name: flow-control
+          resources:
+            requests:
+              memory: 352Mi
+            limits:
+              memory: 352Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: graph-authoring
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: migrate
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+      containers:
+        - name: graph-authoring
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: guest
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: migrate
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+      containers:
+        - name: guest
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: migrate
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+      containers:
+        - name: notification
+          resources:
+            requests:
+              memory: 32Mi
+            limits:
+              memory: 32Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: observation
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: migrate
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+      containers:
+        - name: observation
+          resources:
+            requests:
+              memory: 64Mi
+            limits:
+              memory: 64Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: operation
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: migrate
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+      containers:
+        - name: operation
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: push-relay
+spec:
+  template:
+    spec:
+      containers:
+        - name: push-relay
+          resources:
+            requests:
+              memory: 32Mi
+            limits:
+              memory: 32Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: realtime
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: migrate
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+      containers:
+        - name: realtime
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-gateway
+spec:
+  template:
+    spec:
+      containers:
+        - name: service-gateway
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tenant-management
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: migrate
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+        - name: seed
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+      containers:
+        - name: tenant-management
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tolo-idp
+spec:
+  template:
+    spec:
+      containers:
+        - name: tolo-idp
+          resources:
+            requests:
+              memory: 256Mi
+            limits:
+              memory: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tolo-idp-redis
+spec:
+  template:
+    spec:
+      containers:
+        - name: redis
+          resources:
+            requests:
+              memory: 96Mi
+            limits:
+              memory: 96Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: models
+          resources:
+            requests:
+              memory: 32Mi
+            limits:
+              memory: 32Mi
+        - name: migrations
+          resources:
+            requests:
+              memory: 32Mi
+            limits:
+              memory: 32Mi
+        - name: migrate
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+      containers:
+        - name: web
+          resources:
+            requests:
+              memory: 256Mi
+            limits:
+              memory: 256Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: nats
+spec:
+  template:
+    spec:
+      containers:
+        - name: nats
+          resources:
+            requests:
+              memory: 48Mi
+            limits:
+              memory: 48Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: graph-authoring-db
+spec:
+  template:
+    spec:
+      containers:
+        - name: postgres
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: guest-db
+spec:
+  template:
+    spec:
+      containers:
+        - name: postgres
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: notification-db
+spec:
+  template:
+    spec:
+      containers:
+        - name: postgres
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: observation-db
+spec:
+  template:
+    spec:
+      containers:
+        - name: postgres
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: operation-db
+spec:
+  template:
+    spec:
+      containers:
+        - name: postgres
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: realtime-db
+spec:
+  template:
+    spec:
+      containers:
+        - name: postgres
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: tenant-management-db
+spec:
+  template:
+    spec:
+      containers:
+        - name: postgres
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: tolo-idp-db
+spec:
+  template:
+    spec:
+      containers:
+        - name: postgres
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: web-auth-db
+spec:
+  template:
+    spec:
+      containers:
+        - name: postgres
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi

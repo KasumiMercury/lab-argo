@@ -18,3 +18,55 @@ csi-driver-nfs:
     annotations:
       snapshot.storage.kubernetes.io/is-default-class: "true"
     deletionPolicy: Delete
+  controller:
+    resources:
+      csiProvisioner:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 64Mi
+      csiResizer:
+        requests:
+          cpu: 10m
+          memory: 48Mi
+        limits:
+          memory: 48Mi
+      csiSnapshotter:
+        requests:
+          cpu: 10m
+          memory: 48Mi
+        limits:
+          memory: 48Mi
+      livenessProbe:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          memory: 32Mi
+      nfs:
+        requests:
+          cpu: 10m
+          memory: 48Mi
+        limits:
+          memory: 48Mi
+  node:
+    resources:
+      livenessProbe:
+        requests:
+          cpu: 10m
+          memory: 48Mi
+        limits:
+          memory: 48Mi
+      nodeDriverRegistrar:
+        requests:
+          cpu: 10m
+          memory: 48Mi
+        limits:
+          memory: 48Mi
+      nfs:
+        requests:
+          cpu: 10m
+          memory: 80Mi
+        limits:
+          memory: 80Mi

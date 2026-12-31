@@ -12,6 +12,8 @@ resources:
   - edge-bridge-public.ciliumnetworkpolicy.yaml
   - service-gateway.httproute.yaml
   - service-gateway-public.ciliumnetworkpolicy.yaml
+patches:
+  - path: resources.patch.yaml
 components:
   - https://github.com/pj-hoakari/tolo-manifest//components/idp?ref=df46a847a0c369b932640090c9a026238e4bbfd0
   - cluster
