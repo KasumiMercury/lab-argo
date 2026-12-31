@@ -11,9 +11,13 @@ ceph-csi-rbd:
         - 192.168.20.10:6789
         - 192.168.20.20:6789
         - 192.168.20.30:6789
-  # nodeplugin.plugin.resources also applies to csi-rbdplugin, csi-rbdplugin-controller and
-  # liveness-prometheus of the provisioner, which use 20-40Mi, so they get the nodeplugin's value too
+  # nodeplugin.plugin.resources also applies to csi-rbdplugin of the provisioner, which uses 20-40Mi, so it
+  # gets the nodeplugin's value too
   nodeplugin:
+    httpMetrics:
+      enabled: false
+      service:
+        enabled: false
     registrar:
       resources:
         requests:
@@ -30,6 +34,11 @@ ceph-csi-rbd:
           memory: 192Mi
   provisioner:
     replicaCount: 2
+    deployController: false
+    httpMetrics:
+      enabled: false
+      service:
+        enabled: false
     provisioner:
       resources:
         requests:
