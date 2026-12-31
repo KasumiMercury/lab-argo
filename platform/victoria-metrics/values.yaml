@@ -13,9 +13,9 @@ victoria-metrics-k8s-stack:
     resources:
       requests:
         cpu: 10m
-        memory: 64Mi
+        memory: 128Mi
       limits:
-        memory: 256Mi
+        memory: 128Mi
 
   defaultDashboards:
     annotations:
@@ -62,9 +62,9 @@ victoria-metrics-k8s-stack:
       resources:
         requests:
           cpu: 50m
-          memory: 512Mi
+          memory: 1152Mi
         limits:
-          memory: 1Gi
+          memory: 1152Mi
       storage:
         storageClassName: ceph-rbd
         accessModes:
@@ -79,9 +79,15 @@ victoria-metrics-k8s-stack:
       resources:
         requests:
           cpu: 50m
-          memory: 256Mi
+          memory: 192Mi
         limits:
-          memory: 512Mi
+          memory: 192Mi
+      configReloaderResources:
+        requests:
+          cpu: 10m
+          memory: 48Mi
+        limits:
+          memory: 48Mi
 
   vmalert:
     spec:
@@ -89,9 +95,15 @@ victoria-metrics-k8s-stack:
       resources:
         requests:
           cpu: 10m
-          memory: 64Mi
+          memory: 80Mi
         limits:
-          memory: 128Mi
+          memory: 80Mi
+      configReloaderResources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          memory: 32Mi
 
   # Slack #k8s-alert gets the alerts of the Loki ruler (notify="k8s-alert", platform/loki/rules/k8s-alerts.yaml)
   # and every warning or critical alert of vmalert: the stack's default rules and the PrometheusRules of
@@ -109,7 +121,13 @@ victoria-metrics-k8s-stack:
           cpu: 10m
           memory: 64Mi
         limits:
-          memory: 128Mi
+          memory: 64Mi
+      configReloaderResources:
+        requests:
+          cpu: 10m
+          memory: 48Mi
+        limits:
+          memory: 48Mi
     monzoTemplate:
       enabled: false
     config:
@@ -198,9 +216,9 @@ victoria-metrics-k8s-stack:
     resources:
       requests:
         cpu: 20m
-        memory: 768Mi
+        memory: 608Mi
       limits:
-        memory: 1Gi
+        memory: 608Mi
     sidecar:
       dashboards:
         searchNamespace: ALL
@@ -210,9 +228,9 @@ victoria-metrics-k8s-stack:
       resources:
         requests:
           cpu: 10m
-          memory: 96Mi
+          memory: 112Mi
         limits:
-          memory: 128Mi
+          memory: 112Mi
     admin:
       # Delivered by templates/grafana-admin.sealedsecret.yaml (task seal:grafana)
       existingSecret: grafana-admin
@@ -247,14 +265,14 @@ victoria-metrics-k8s-stack:
     resources:
       requests:
         cpu: 10m
-        memory: 64Mi
+        memory: 80Mi
       limits:
-        memory: 128Mi
+        memory: 80Mi
   prometheus-node-exporter:
     resources:
       requests:
         cpu: 10m
-        memory: 32Mi
+        memory: 64Mi
       limits:
         memory: 64Mi
 

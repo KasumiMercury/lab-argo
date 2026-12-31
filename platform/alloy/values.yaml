@@ -12,9 +12,9 @@ alloy:
     resources:
       requests:
         cpu: 50m
-        memory: 192Mi
+        memory: 320Mi
       limits:
-        memory: 512Mi
+        memory: 320Mi
     extraPorts:
       - name: otlp-http
         port: 4318
@@ -256,6 +256,14 @@ alloy:
             endpoint = "http://tempo.tracing.svc:4318"
           }
         }
+
+  configReloader:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 48Mi
+      limits:
+        memory: 48Mi
 
   # Alloy's own metrics (loki_write_* for dropped or failed pushes)
   serviceMonitor:

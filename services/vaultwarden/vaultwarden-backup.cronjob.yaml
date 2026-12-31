@@ -64,7 +64,7 @@ spec:
               resources:
                 requests:
                   cpu: 10m
-                  memory: 32Mi
+                  memory: 128Mi
                 limits:
                   memory: 128Mi
               # Root (no_root_squash on the NAS) to create files in the kubelet-made subPath;

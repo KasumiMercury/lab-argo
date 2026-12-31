@@ -51,26 +51,26 @@ argo-cd:
         cpu: 50m
         memory: 1Gi
       limits:
-        memory: 1536Mi
+        memory: 1Gi
   repoServer:
     resources:
       requests:
         cpu: 20m
-        memory: 256Mi
+        memory: 288Mi
       limits:
-        memory: 512Mi
+        memory: 288Mi
   server:
     resources:
       requests:
         cpu: 10m
-        memory: 64Mi
+        memory: 112Mi
       limits:
-        memory: 128Mi
+        memory: 112Mi
   dex:
     resources:
       requests:
         cpu: 10m
-        memory: 64Mi
+        memory: 128Mi
       limits:
         memory: 128Mi
   redis:
@@ -79,7 +79,7 @@ argo-cd:
         cpu: 10m
         memory: 48Mi
       limits:
-        memory: 96Mi
+        memory: 48Mi
   notifications:
     argocdUrl: https://argocd.tail4a681d.ts.net
     secret:
@@ -141,13 +141,13 @@ argo-cd:
     resources:
       requests:
         cpu: 10m
-        memory: 48Mi
+        memory: 112Mi
       limits:
-        memory: 96Mi
+        memory: 112Mi
   applicationSet:
     resources:
       requests:
         cpu: 10m
-        memory: 48Mi
+        memory: 64Mi
       limits:
-        memory: 96Mi
+        memory: 64Mi

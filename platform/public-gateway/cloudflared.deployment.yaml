@@ -51,7 +51,7 @@ spec:
               cpu: 10m
               memory: 64Mi
             limits:
-              memory: 256Mi
+              memory: 64Mi
           volumeMounts:
             - name: config
               mountPath: /etc/cloudflared/config

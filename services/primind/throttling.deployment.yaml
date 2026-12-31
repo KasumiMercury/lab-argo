@@ -21,9 +21,9 @@ spec:
           resources:
             requests:
               cpu: 10m
-              memory: 32Mi
+              memory: 80Mi
             limits:
-              memory: 128Mi
+              memory: 80Mi
           envFrom:
             - secretRef:
                 name: primind

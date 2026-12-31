@@ -23,9 +23,9 @@ alloy:
     resources:
       requests:
         cpu: 20m
-        memory: 192Mi
+        memory: 320Mi
       limits:
-        memory: 384Mi
+        memory: 320Mi
     configMap:
       content: |
         logging {
@@ -110,6 +110,14 @@ alloy:
             url = "http://loki.logging.svc:3100/loki/api/v1/push"
           }
         }
+
+  configReloader:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 64Mi
 
   # Alloy's own metrics (loki_write_* for dropped or failed pushes)
   serviceMonitor:
