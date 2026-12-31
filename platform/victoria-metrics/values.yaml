@@ -213,6 +213,14 @@ victoria-metrics-k8s-stack:
         url: http://tempo.tracing.svc:3200
 
   grafana:
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+                - key: node-role.kubernetes.io/control-plane
+                  operator: DoesNotExist
     resources:
       requests:
         cpu: 20m

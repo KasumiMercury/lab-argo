@@ -306,11 +306,14 @@ spec:
     spec:
       containers:
         - name: postgres
+          args:
+            - -c
+            - shared_buffers=32MB
           resources:
             requests:
-              memory: 128Mi
+              memory: 80Mi
             limits:
-              memory: 128Mi
+              memory: 80Mi
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -321,11 +324,14 @@ spec:
     spec:
       containers:
         - name: postgres
+          args:
+            - -c
+            - shared_buffers=32MB
           resources:
             requests:
-              memory: 128Mi
+              memory: 80Mi
             limits:
-              memory: 128Mi
+              memory: 80Mi
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -336,6 +342,9 @@ spec:
     spec:
       containers:
         - name: postgres
+          args:
+            - -c
+            - shared_buffers=32MB
           resources:
             requests:
               memory: 128Mi
@@ -351,11 +360,14 @@ spec:
     spec:
       containers:
         - name: postgres
+          args:
+            - -c
+            - shared_buffers=32MB
           resources:
             requests:
-              memory: 128Mi
+              memory: 80Mi
             limits:
-              memory: 128Mi
+              memory: 80Mi
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -366,11 +378,14 @@ spec:
     spec:
       containers:
         - name: postgres
+          args:
+            - -c
+            - shared_buffers=32MB
           resources:
             requests:
-              memory: 128Mi
+              memory: 80Mi
             limits:
-              memory: 128Mi
+              memory: 80Mi
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -381,11 +396,14 @@ spec:
     spec:
       containers:
         - name: postgres
+          args:
+            - -c
+            - shared_buffers=32MB
           resources:
             requests:
-              memory: 128Mi
+              memory: 80Mi
             limits:
-              memory: 128Mi
+              memory: 80Mi
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -396,11 +414,14 @@ spec:
     spec:
       containers:
         - name: postgres
+          args:
+            - -c
+            - shared_buffers=32MB
           resources:
             requests:
-              memory: 128Mi
+              memory: 80Mi
             limits:
-              memory: 128Mi
+              memory: 80Mi
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -411,6 +432,9 @@ spec:
     spec:
       containers:
         - name: postgres
+          args:
+            - -c
+            - shared_buffers=32MB
           resources:
             requests:
               memory: 128Mi
@@ -426,8 +450,11 @@ spec:
     spec:
       containers:
         - name: postgres
+          args:
+            - -c
+            - shared_buffers=32MB
           resources:
             requests:
-              memory: 128Mi
+              memory: 80Mi
             limits:
-              memory: 128Mi
+              memory: 80Mi

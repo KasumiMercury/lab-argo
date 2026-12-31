@@ -17,12 +17,15 @@ spec:
       containers:
         - name: postgres
           image: postgres
+          args:
+            - -c
+            - shared_buffers=32MB
           resources:
             requests:
               cpu: 20m
-              memory: 128Mi
+              memory: 80Mi
             limits:
-              memory: 128Mi
+              memory: 80Mi
           env:
             - name: POSTGRES_USER
               value: timemgmt_user
