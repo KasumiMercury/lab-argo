@@ -7,7 +7,7 @@ spec:
     - name: public
       namespace: public-gateway
   hostnames:
-    - notes-mcp.mercuryksm.net
+    - talaria-mcp.mercuryksm.net
   rules:
     - matches:
         - path:

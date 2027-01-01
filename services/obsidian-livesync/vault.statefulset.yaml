@@ -116,8 +116,6 @@ spec:
             - "600000"
             - --port
             - "8000"
-            - --apiKeyFile
-            - /secrets/mcp-api-key
             - --healthEndpoint
             - /healthz
           ports:
@@ -152,9 +150,6 @@ spec:
             - name: tools
               mountPath: /tools
               readOnly: true
-            - name: mcp-api-key
-              mountPath: /secrets
-              readOnly: true
             - name: tmp
               mountPath: /tmp
       volumes:
@@ -176,12 +171,6 @@ spec:
                 path: setup-uri
               - key: setup-passphrase
                 path: setup-passphrase
-        - name: mcp-api-key
-          secret:
-            secretName: livesync-cli
-            items:
-              - key: mcp-api-key
-                path: mcp-api-key
   volumeClaimTemplates:
     - metadata:
         name: data
