@@ -1,0 +1,7 @@
+{
+  "name": "vault-mcp",
+  "private": true,
+  "dependencies": {
+    "@bitbonsai/mcpvault": "0.21.0"
+  }
+}
