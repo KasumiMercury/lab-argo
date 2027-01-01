@@ -1,0 +1,193 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: vault
+spec:
+  serviceName: vault-mcp
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vault
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vault
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: tools
+          image: node
+          command: ["sh", "-c", "cp /src/package.json /src/package-lock.json /tools/ && cd /tools && npm ci --ignore-scripts --omit=dev --no-audit --no-fund"]
+          env:
+            - name: npm_config_cache
+              value: /tmp/npm
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: vault-mcp-package
+              mountPath: /src
+              readOnly: true
+            - name: tools
+              mountPath: /tools
+            - name: tmp
+              mountPath: /tmp
+        - name: setup
+          image: livesync-cli
+          command: ["sh", "/scripts/livesync-setup.sh"]
+          env:
+            - name: COUCHDB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: couchdb-admin
+                  key: username
+            - name: COUCHDB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: couchdb-admin
+                  key: password
+          resources:
+            requests:
+              cpu: 100m
+              memory: 1Gi
+            limits:
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+              subPath: db
+            - name: data
+              mountPath: /vault
+              subPath: vault
+            - name: livesync-setup
+              mountPath: /scripts
+              readOnly: true
+            - name: livesync-cli
+              mountPath: /secrets
+              readOnly: true
+      containers:
+        - name: livesync
+          image: livesync-cli
+          args: ["--vault", "/vault", "daemon"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 512Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+              subPath: db
+            - name: data
+              mountPath: /vault
+              subPath: vault
+        - name: mcp
+          image: supergateway
+          args:
+            - --stdio
+            - node /tools/node_modules/@bitbonsai/mcpvault/dist/server.js /vault
+            - --outputTransport
+            - streamableHttp
+            - --stateful
+            - --sessionTimeout
+            - "600000"
+            - --port
+            - "8000"
+            - --apiKeyFile
+            - /secrets/mcp-api-key
+            - --healthEndpoint
+            - /healthz
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 20m
+              memory: 256Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: data
+              mountPath: /vault
+              subPath: vault
+            - name: tools
+              mountPath: /tools
+              readOnly: true
+            - name: mcp-api-key
+              mountPath: /secrets
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tools
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+        - name: vault-mcp-package
+          configMap:
+            name: vault-mcp-package
+        - name: livesync-setup
+          configMap:
+            name: livesync-setup
+        - name: livesync-cli
+          secret:
+            secretName: livesync-cli
+            items:
+              - key: setup-uri
+                path: setup-uri
+              - key: setup-passphrase
+                path: setup-passphrase
+        - name: mcp-api-key
+          secret:
+            secretName: livesync-cli
+            items:
+              - key: mcp-api-key
+                path: mcp-api-key
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        storageClassName: ceph-rbd
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 10Gi

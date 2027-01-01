@@ -342,6 +342,27 @@ tasks:
           | kubeseal --format yaml > {{.OUTPUT}}
       - echo "sealed obsidian-livesync/couchdb-admin -> {{.OUTPUT}}"
 
+  seal:livesync-cli:
+    desc: Seal the LiveSync CLI setup URI and its passphrase (LIVESYNC_SETUP_URI, LIVESYNC_SETUP_PASSPHRASE, prompted when unset) and a new bearer token of the vault MCP server (printed once)
+    interactive: true
+    vars:
+      OUTPUT: services/obsidian-livesync/livesync-cli.sealedsecret.yaml
+    cmds:
+      - mkdir -p {{dir .OUTPUT}}
+      - |
+        [ -n "${LIVESYNC_SETUP_URI:-}" ] || { printf 'Setup URI: '; stty -echo; read -r LIVESYNC_SETUP_URI; stty echo; echo; }
+        [ -n "${LIVESYNC_SETUP_PASSPHRASE:-}" ] || { printf 'Setup URI passphrase: '; stty -echo; read -r LIVESYNC_SETUP_PASSPHRASE; stty echo; echo; }
+        MCP_API_KEY="$(openssl rand -hex 32)"
+        export LIVESYNC_SETUP_URI LIVESYNC_SETUP_PASSPHRASE MCP_API_KEY
+        yq -n '.apiVersion = "v1" | .kind = "Secret"
+          | .metadata.name = "livesync-cli" | .metadata.namespace = "obsidian-livesync"
+          | .stringData["setup-uri"] = strenv(LIVESYNC_SETUP_URI)
+          | .stringData["setup-passphrase"] = strenv(LIVESYNC_SETUP_PASSPHRASE)
+          | .stringData["mcp-api-key"] = strenv(MCP_API_KEY)' \
+          | kubeseal --format yaml > {{.OUTPUT}}
+        echo "MCP bearer token (set it as 'Authorization: Bearer <token>' on the connector): $MCP_API_KEY"
+      - echo "sealed obsidian-livesync/livesync-cli -> {{.OUTPUT}}"
+
   seal:vaultwarden:
     desc: Seal the Vaultwarden ADMIN_TOKEN (VAULTWARDEN_ADMIN_TOKEN = Argon2id PHC string, prompted when unset; make it with `docker run --rm -it vaultwarden/server /vaultwarden hash --preset owasp`)
     interactive: true
