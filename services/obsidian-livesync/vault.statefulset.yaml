@@ -46,6 +46,23 @@ spec:
               mountPath: /tools
             - name: tmp
               mountPath: /tmp
+        - name: cli
+          image: livesync-cli
+          command: ["cp", "-R", "/app/.", "/cli/"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: cli
+              mountPath: /cli
         - name: setup
           image: livesync-cli
           command: ["sh", "/scripts/livesync-setup.sh"]
@@ -85,8 +102,8 @@ spec:
               readOnly: true
       containers:
         - name: livesync
-          image: livesync-cli
-          args: ["--vault", "/vault", "daemon"]
+          image: distroless-node
+          args: ["/cli/dist/index.cjs", "/data", "--vault", "/vault", "daemon"]
           resources:
             requests:
               cpu: 50m
@@ -95,9 +112,13 @@ spec:
               memory: 512Mi
           securityContext:
             allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
           volumeMounts:
+            - name: cli
+              mountPath: /cli
+              readOnly: true
             - name: data
               mountPath: /data
               subPath: db
@@ -153,6 +174,8 @@ spec:
             - name: tmp
               mountPath: /tmp
       volumes:
+        - name: cli
+          emptyDir: {}
         - name: tools
           emptyDir: {}
         - name: tmp
