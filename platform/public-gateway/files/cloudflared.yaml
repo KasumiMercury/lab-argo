@@ -3,4 +3,12 @@ credentials-file: /etc/cloudflared/creds/credentials.json
 metrics: 0.0.0.0:2000
 no-autoupdate: true
 ingress:
+  - hostname: talaria-mcp.mercuryksm.net
+    service: http://cilium-gateway-public.public-gateway.svc.cluster.local:80
+    originRequest:
+      access:
+        required: true
+        teamName: kasumihg
+        audTag:
+          - 8bb5542f149b72ecb01fbc89ef5a7d403fc4489d15c0174bd4a29b4be689670a
   - service: http://cilium-gateway-public.public-gateway.svc.cluster.local:80
