@@ -126,19 +126,8 @@ spec:
               mountPath: /vault
               subPath: vault
         - name: mcp
-          image: supergateway
-          args:
-            - --stdio
-            - node /tools/node_modules/@bitbonsai/mcpvault/dist/server.js /vault
-            - --outputTransport
-            - streamableHttp
-            - --stateful
-            - --sessionTimeout
-            - "600000"
-            - --port
-            - "8000"
-            - --healthEndpoint
-            - /healthz
+          image: distroless-node
+          args: ["/tools/node_modules/supergateway/dist/index.js", "--config", "/config/servers.json"]
           ports:
             - name: http
               containerPort: 8000
@@ -171,6 +160,9 @@ spec:
             - name: tools
               mountPath: /tools
               readOnly: true
+            - name: vault-mcp-config
+              mountPath: /config
+              readOnly: true
             - name: tmp
               mountPath: /tmp
       volumes:
@@ -183,6 +175,9 @@ spec:
         - name: vault-mcp-package
           configMap:
             name: vault-mcp-package
+        - name: vault-mcp-config
+          configMap:
+            name: vault-mcp-config
         - name: livesync-setup
           configMap:
             name: livesync-setup

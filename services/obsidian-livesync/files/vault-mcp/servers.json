@@ -1,0 +1,14 @@
+{
+  "port": 8000,
+  "healthEndpoint": "/healthz",
+  "mcpServers": {
+    "vault": {
+      "command": "/nodejs/bin/node",
+      "args": ["/tools/node_modules/@bitbonsai/mcpvault/dist/server.js", "/vault"],
+      "outputTransport": "streamableHttp",
+      "stateful": true,
+      "sessionTimeout": 600000,
+      "path": "/"
+    }
+  }
+}

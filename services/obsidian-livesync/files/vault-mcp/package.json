@@ -2,6 +2,7 @@
   "name": "vault-mcp",
   "private": true,
   "dependencies": {
-    "@bitbonsai/mcpvault": "0.21.0"
+    "@bitbonsai/mcpvault": "0.21.0",
+    "supergateway": "4.5.0"
   }
 }
