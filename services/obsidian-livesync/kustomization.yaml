@@ -35,6 +35,9 @@ configMapGenerator:
     files:
       - files/vault-mcp/package.json
       - files/vault-mcp/package-lock.json
+  - name: vault-mcp-config
+    files:
+      - files/vault-mcp/servers.json
   # Loaded by the Grafana sidecar (grafana_dashboard label, all namespaces)
   - name: couchdb-dashboard
     files:
@@ -51,9 +54,6 @@ images:
   - name: livesync-cli
     newName: ghcr.io/vrtmrz/livesync-cli
     newTag: 1.0.59-cli
-  - name: supergateway
-    newName: supercorp/supergateway
-    newTag: 4.5.0
   - name: node
     newTag: 22.24.0-slim
   - name: distroless-node
