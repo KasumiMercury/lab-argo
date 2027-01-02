@@ -31,6 +31,16 @@
         "patch"
       ],
       "groupName": "minor and patch updates"
+    },
+    {
+      "matchManagers": ["kustomize"],
+      "matchPackageNames": ["node"],
+      "allowedVersions": "/^22\\./"
+    },
+    {
+      "matchManagers": ["kustomize"],
+      "matchPackageNames": ["node", "gcr.io/distroless/nodejs22-debian13"],
+      "groupName": "node.js 22"
     }
   ]
 }
