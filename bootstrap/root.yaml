@@ -1,4 +1,4 @@
-# Root Application (app-of-apps). Apply once after the Ansible bootstrap in lab-proxmox:
+# Root Application (app-of-apps). Apply once after the bootstrap in lab-proxmox (task k8s:bootstrap):
 #   task bootstrap   (= kubectl apply -f bootstrap/root.yaml with the lab-proxmox kubeconfig)
 # Everything else is rendered from apps/ and managed by Argo CD from then on.
 apiVersion: argoproj.io/v1alpha1

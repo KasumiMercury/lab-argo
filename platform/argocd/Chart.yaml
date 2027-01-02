@@ -4,7 +4,7 @@ description: Argo CD managing itself (adopts the release installed by the lab-pr
 type: application
 version: 0.1.0
 dependencies:
-  # Keep in step with argocd_chart_version in lab-proxmox (ansible/roles/argocd/defaults/main.yml)
+  # Keep in step with version in lab-proxmox (kubernetes/argocd.yaml)
   - name: argo-cd
     version: 10.21.2
     repository: oci://ghcr.io/argoproj/argo-helm

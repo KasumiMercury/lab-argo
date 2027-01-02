@@ -11,7 +11,7 @@ labels:
 resources:
   # Scrape configuration for Cilium, which is rendered from the shared cilium/ directory (apps/templates/cilium.yaml).
   # The metrics ports and Grafana dashboards are enabled in cilium/values.yaml; the scrape side lives here because
-  # the Ansible bootstrap installs Cilium before the Prometheus Operator CRDs exist, so the chart's ServiceMonitors
+  # the lab-proxmox bootstrap installs Cilium before the Prometheus Operator CRDs exist, so the chart's ServiceMonitors
   # cannot be used. PodMonitors select the pods directly: the agent and operator have no metrics Service.
   # vmagent selects every PodMonitor in every namespace (converted by the VictoriaMetrics operator).
   # The chart's dashboards select series by pod label (k8s_app="cilium", io_cilium_app="operator"), so the

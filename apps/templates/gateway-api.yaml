@@ -4,7 +4,7 @@
 {{- fail "cilium/gateway-api.yaml not found: is the cilium submodule up to date?" }}
 {{- end }}
 # Gateway API CRDs for Cilium's Gateway API support. The version is pinned in the shared cilium/ directory and
-# installed by the Ansible bootstrap before Cilium; synced here in an earlier wave than Cilium.
+# installed by the lab-proxmox bootstrap before Cilium; synced here in an earlier wave than Cilium.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

@@ -30,7 +30,7 @@ gatewayAPI:
 platform:
   argocd:
     namespace: argocd
-    # Must match the release installed by the Ansible bootstrap (lab-proxmox roles/argocd)
+    # Must match the release installed by the lab-proxmox bootstrap (kubernetes/bootstrap.sh)
     releaseName: argocd
     syncWave: "-2"
     # Deleting the Application must never delete Argo CD itself
