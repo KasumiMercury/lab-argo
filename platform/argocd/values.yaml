@@ -2,7 +2,7 @@ argo-cd:
   configs:
     params:
       # TLS is terminated by the Tailscale proxy (templates/argocd-server-tailscale.ingress.yaml), so argocd-server speaks plain HTTP.
-      # Keep in step with argocd_helm_values in lab-proxmox (ansible/roles/argocd/defaults/main.yml)
+      # Keep in step with values in lab-proxmox (kubernetes/argocd.yaml)
       server.insecure: true
     cm:
       # Dex's callback URL is built from this: register https://argocd.tail4a681d.ts.net/api/dex/callback as the

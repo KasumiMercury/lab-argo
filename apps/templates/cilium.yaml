@@ -3,7 +3,7 @@
 {{- if not $pin.version }}
 {{- fail "cilium/version.yaml not found: is the cilium submodule checked out?" }}
 {{- end }}
-# Cilium was installed by the Ansible bootstrap (helm install cilium ... -n kube-system) and is
+# Cilium was installed by the lab-proxmox bootstrap (helm install cilium ... -n kube-system) and is
 # adopted here. Same release name and namespace, chart and values from the shared cilium/ directory.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
