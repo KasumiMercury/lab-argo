@@ -50,7 +50,7 @@ configMapGenerator:
         grafana_folder: Obsidian LiveSync
 images:
   - name: couchdb
-    newTag: 3.5.3
+    newTag: 3.5.4
   - name: livesync-cli
     newName: ghcr.io/vrtmrz/livesync-cli
     newTag: 1.0.59-cli

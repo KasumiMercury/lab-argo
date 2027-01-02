@@ -1,6 +1,6 @@
 dependencies:
 - name: victoria-metrics-k8s-stack
   repository: oci://ghcr.io/victoriametrics/helm-charts
-  version: 0.100.2
-digest: sha256:b38ebd66420063d2ac9e584dabcd97028101e14b68305187a44b1322f446707e
-generated: "2026-12-13T06:10:59.898798983Z"
+  version: 0.102.0
+digest: sha256:6bc02c9bc217fdfb2d091ded155d6443e5c0d215587ad597e5d31bc3e2378cdc
+generated: "2027-01-01T21:46:09.94755313Z"
