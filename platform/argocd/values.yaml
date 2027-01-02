@@ -87,9 +87,9 @@ argo-cd:
       name: argocd-notifications-github
     notifiers:
       service.github: |
-        appID: $app-id
-        installationID: $installation-id
-        privateKey: $private-key
+        appID: $githubAppID
+        installationID: $githubAppInstallationID
+        privateKey: $githubAppPrivateKey
     templates:
       template.preview-ready: |
         message: synced and healthy
