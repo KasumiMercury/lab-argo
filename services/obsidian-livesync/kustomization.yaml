@@ -55,7 +55,7 @@ images:
     newName: ghcr.io/vrtmrz/livesync-cli
     newTag: 1.0.59-cli
   - name: node
-    newTag: 26.15.1-slim
+    newTag: 22.24.0-slim
   - name: distroless-node
     newName: gcr.io/distroless/nodejs22-debian13
     newTag: nonroot
