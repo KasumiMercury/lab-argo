@@ -11,6 +11,7 @@ spec:
         github:
           owner: pj-hoakari
           repo: tolo-manifest
+          appSecretName: argocd-notifications-github
           labels:
             - preview
         requeueAfterSeconds: 120
